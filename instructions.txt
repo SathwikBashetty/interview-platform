@@ -1,0 +1,223 @@
+================================================================
+  INTERVIEW PLATFORM — GITHUB PUSH INSTRUCTIONS
+  Follow these steps in order. Do NOT skip any step.
+================================================================
+
+IMPORTANT FACTS ABOUT YOUR CURRENT STATE:
+  - Git is initialized at the D:\ root (wrong level — it sees your whole drive)
+  - No commits exist yet
+  - No GitHub remote is linked yet
+  - Your existing GitHub repo is separate from this local folder
+
+================================================================
+  STEP 1: FIX THE GIT REPOSITORY (One-time setup)
+================================================================
+
+The current git is tracking D:\ (entire drive). We need to
+re-initialize git INSIDE the project folder only.
+
+Open a NEW terminal (cmd or PowerShell) and run:
+
+  cd D:\PROJECTS\interview-platform
+
+  # Remove the wrong git tracking from D:\ root
+  # (DO THIS ONLY IF git was init'd at D:\, not inside the project)
+  # First verify where .git folder is:
+  dir D:\.git
+  # If it shows a .git folder at D:\, then run:
+  rmdir /s /q D:\.git
+
+  # Now initialize git INSIDE the project folder:
+  cd D:\PROJECTS\interview-platform
+  git init
+
+================================================================
+  STEP 2: VERIFY .gitignore IS PROTECTING SECRETS
+================================================================
+
+Before adding any files, confirm these files will NOT be tracked.
+Run:
+
+  git check-ignore -v backend\src\main\resources\application.properties
+  git check-ignore -v frontend\.env
+  git check-ignore -v ai-service\.env
+
+Each command should return the file name (meaning it IS ignored).
+If any command returns nothing — that file is NOT ignored. Stop
+and fix the .gitignore before continuing.
+
+Expected output example:
+  backend\.gitignore:35:src/main/resources/application.properties  ...
+  .gitignore:9:.env  frontend\.env
+  .gitignore:9:.env  ai-service\.env
+
+================================================================
+  STEP 3: LINK YOUR EXISTING GITHUB REPOSITORY AS REMOTE
+================================================================
+
+Go to your GitHub account and copy the URL of your existing repo.
+It will look like:
+  https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+
+Then run:
+
+  git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git
+
+Verify it is linked:
+  git remote -v
+
+You should see:
+  origin  https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git (fetch)
+  origin  https://github.com/YOUR_USERNAME/YOUR_REPO_NAME.git (push)
+
+================================================================
+  STEP 4: FETCH THE EXISTING REPO HISTORY FROM GITHUB
+================================================================
+
+Since your GitHub repo already has code, fetch it first:
+
+  git fetch origin
+
+This downloads the existing branches without changing your files.
+
+================================================================
+  STEP 5: CREATE A NEW BRANCH FOR THIS FEATURE
+================================================================
+
+Create and switch to a new branch called "feature/dynamic-company-rag":
+
+  git checkout -b feature/dynamic-company-rag
+
+You are now on a new branch. All your commits will go here first,
+not directly to main.
+
+================================================================
+  STEP 6: STAGE ONLY THE PROJECT FILES (Not your whole D:\ drive)
+================================================================
+
+Add only the interview-platform project files:
+
+  git add .
+
+Now CHECK what will be committed BEFORE committing:
+
+  git status
+
+Carefully review the list. You should NOT see:
+  - application.properties
+  - frontend/.env
+  - ai-service/.env
+  - chroma_db/ (vector database files)
+  - node_modules/
+  - __pycache__/
+  - target/ (Maven build output)
+
+If you see any of those — STOP. Do not commit. Fix .gitignore first.
+
+You SHOULD see files like:
+  - backend/src/main/java/.../*.java
+  - frontend/src/.../*.js
+  - ai-service/.../*.py
+  - docker-compose.yml
+  - README.md
+  - *.example files (safe — no real secrets)
+
+================================================================
+  STEP 7: MAKE YOUR FIRST COMMIT
+================================================================
+
+  git commit -m "feat: dynamic company search with Gemini RAG fallback
+
+  - Added live search bar and custom company input on CompanyInterview page
+  - Added 2-tier RAG: ChromaDB exact match → Gemini AI fallback
+  - Returns exact_match flag and notice message for unknown companies
+  - Updated AIInterviewRunner to show fallback notice banner
+  - Updated .gitignore to protect application.properties"
+
+================================================================
+  STEP 8: PUSH YOUR BRANCH TO GITHUB
+================================================================
+
+Push this branch to GitHub:
+
+  git push -u origin feature/dynamic-company-rag
+
+If GitHub asks for authentication:
+  - Username: your GitHub username
+  - Password: use a GitHub Personal Access Token (NOT your GitHub password)
+  - To create a token: GitHub → Settings → Developer Settings → 
+    Personal Access Tokens → Generate New Token (classic)
+    Give it: repo (full control) permission
+
+================================================================
+  STEP 9: CREATE A PULL REQUEST ON GITHUB
+================================================================
+
+1. Go to your GitHub repository in the browser
+2. You will see a yellow banner: 
+   "feature/dynamic-company-rag had recent pushes"
+3. Click "Compare & pull request"
+4. Set:
+   - Base branch: main  (the branch you want to merge INTO)
+   - Compare branch: feature/dynamic-company-rag
+5. Write a title and description
+6. Click "Create pull request"
+
+================================================================
+  STEP 10: MERGE THE PULL REQUEST INTO MAIN
+================================================================
+
+On the Pull Request page:
+1. Review the files changed (confirm no secrets are in the diff)
+2. Click "Merge pull request"
+3. Click "Confirm merge"
+4. Optionally click "Delete branch" to clean up
+
+Your code is now on the main branch of GitHub!
+
+================================================================
+  STEP 11: SYNC YOUR LOCAL MAIN BRANCH
+================================================================
+
+Switch back to main locally and pull the merged changes:
+
+  git checkout main
+  git pull origin main
+
+================================================================
+  QUICK REFERENCE — COMMANDS IN ORDER
+================================================================
+
+  cd D:\PROJECTS\interview-platform
+  rmdir /s /q D:\.git              # Only if .git is at D:\ root
+  git init
+  git remote add origin https://github.com/YOUR_USERNAME/YOUR_REPO.git
+  git fetch origin
+  git checkout -b feature/dynamic-company-rag
+  git add .
+  git status                        # VERIFY no secrets are staged
+  git commit -m "feat: your message here"
+  git push -u origin feature/dynamic-company-rag
+  # Then go to GitHub → Create PR → Merge → Done
+  git checkout main
+  git pull origin main
+
+================================================================
+  SENSITIVE FILES — NEVER COMMIT THESE
+================================================================
+
+  backend/src/main/resources/application.properties
+    Contains: DB password, Gmail password, JWT secret, Gemini API key
+
+  frontend/.env
+    Contains: Claude API key, Gemini API key
+
+  ai-service/.env
+    Contains: Gemini API key
+
+  SAFE TO COMMIT (example/template files with no real values):
+    backend/application.properties.example  ✓
+    frontend/.env.example                   ✓
+    ai-service/.env.example                 ✓
+
+================================================================

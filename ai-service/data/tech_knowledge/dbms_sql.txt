@@ -1,0 +1,136 @@
+DATABASE MANAGEMENT SYSTEM & SQL KNOWLEDGE BASE
+================================================
+
+SQL FUNDAMENTALS
+================
+
+DATA TYPES
+- INT, BIGINT, DECIMAL, FLOAT, DOUBLE
+- VARCHAR(n), CHAR(n), TEXT, LONGTEXT
+- DATE, DATETIME, TIMESTAMP, TIME
+- BOOLEAN, ENUM, JSON (MySQL 5.7+)
+
+DDL (Data Definition Language)
+- CREATE TABLE: Define schema with constraints
+- ALTER TABLE: Add/modify/drop columns, add indexes
+- DROP TABLE: Permanently remove table
+- TRUNCATE: Remove all rows, reset auto-increment, faster than DELETE
+
+DML (Data Manipulation Language)
+- INSERT INTO: Add new rows
+- UPDATE ... SET ... WHERE: Modify existing rows
+- DELETE FROM ... WHERE: Remove specific rows
+- SELECT: Retrieve data
+
+JOINS
+- INNER JOIN: Only matching rows in both tables
+- LEFT JOIN (LEFT OUTER): All rows from left + matching from right (NULL if no match)
+- RIGHT JOIN: All rows from right + matching from left
+- FULL OUTER JOIN: All rows from both (MySQL: emulated with UNION)
+- CROSS JOIN: Cartesian product of both tables
+- SELF JOIN: Join table with itself (e.g., employee-manager hierarchy)
+
+AGGREGATION
+- GROUP BY: Group rows sharing a value
+- HAVING: Filter groups (like WHERE but for aggregates)
+- COUNT(), SUM(), AVG(), MAX(), MIN()
+- COUNT(*) vs COUNT(column): COUNT(*) counts all rows, COUNT(col) ignores NULLs
+
+SUBQUERIES
+- Correlated subquery: References outer query. Runs per row. Can be slow.
+- Non-correlated subquery: Runs once. Result is static.
+- EXISTS vs IN: EXISTS stops at first match (faster for large sets). IN materializes all values.
+
+WINDOW FUNCTIONS (SQL Advanced)
+- ROW_NUMBER(): Unique sequential number per row in partition
+- RANK(): Same rank for ties, gaps in sequence
+- DENSE_RANK(): Same rank for ties, no gaps
+- NTILE(n): Divide into n buckets
+- LAG(col, n): Previous n-th row value
+- LEAD(col, n): Next n-th row value
+- SUM() OVER, AVG() OVER, MAX() OVER: Running/cumulative aggregates
+- PARTITION BY: Define groups within window function
+
+CLASSIC SQL INTERVIEW QUERIES
+1. Second Highest Salary:
+   SELECT MAX(salary) FROM employees WHERE salary < (SELECT MAX(salary) FROM employees);
+   OR: SELECT salary FROM employees ORDER BY salary DESC LIMIT 1 OFFSET 1;
+   OR: SELECT salary FROM (SELECT salary, DENSE_RANK() OVER (ORDER BY salary DESC) as rnk FROM employees) t WHERE rnk = 2;
+
+2. Duplicate rows:
+   SELECT email, COUNT(*) FROM users GROUP BY email HAVING COUNT(*) > 1;
+   DELETE duplicates: DELETE FROM users WHERE id NOT IN (SELECT MIN(id) FROM users GROUP BY email);
+
+3. Department-wise highest salary:
+   SELECT d.name, e.name, e.salary FROM employees e
+   JOIN departments d ON e.dept_id = d.id
+   WHERE e.salary = (SELECT MAX(salary) FROM employees WHERE dept_id = e.dept_id);
+
+4. Employees with salary above department average:
+   SELECT e.* FROM employees e WHERE e.salary > (SELECT AVG(salary) FROM employees WHERE dept_id = e.dept_id);
+
+5. Consecutive days of user activity:
+   Use ROW_NUMBER() and subtract from date to find islands.
+
+NORMALIZATION
+=============
+- 1NF (First Normal Form): Atomic values, no repeating groups, primary key exists.
+- 2NF: In 1NF + no partial dependency (non-key attributes fully depend on entire PK). Only applies to composite PKs.
+- 3NF: In 2NF + no transitive dependency (non-key attributes don't depend on other non-key attributes).
+- BCNF (Boyce-Codd): Stricter version of 3NF. Every determinant is a candidate key.
+- 4NF: No multi-valued dependencies.
+- 5NF: No join dependencies.
+
+When to Denormalize: For read-heavy systems where join performance is critical (e.g., analytics, reporting).
+
+ACID PROPERTIES
+===============
+- Atomicity: Transaction is all-or-nothing. Rollback on failure.
+- Consistency: Database moves from one valid state to another. Constraints are always met.
+- Isolation: Concurrent transactions don't see each other's partial changes. Levels: READ UNCOMMITTED, READ COMMITTED, REPEATABLE READ, SERIALIZABLE.
+- Durability: Committed transactions survive system failures. WAL (Write-Ahead Log) ensures this.
+
+ISOLATION PROBLEMS
+- Dirty Read: Reading uncommitted data from another transaction.
+- Non-Repeatable Read: Same query returns different results within same transaction.
+- Phantom Read: New rows appear in repeated range queries due to another transaction inserting.
+
+INDEXES
+=======
+- B-Tree Index: Default. Good for range queries, equality, ORDER BY. O(log n) lookup.
+- Hash Index: Only equality checks. O(1) average. Cannot do range queries. InnoDB uses in-memory.
+- Full-Text Index: For LIKE '%word%' type searches. Inverted index.
+- Composite Index: Multiple columns. Leftmost prefix rule applies.
+- Covering Index: All required columns are in the index — no table lookup needed.
+- Clustered Index: Leaf nodes are actual data (InnoDB primary key). One per table.
+- Non-Clustered Index: Separate from data; stores pointer to data row. Multiple per table.
+
+When NOT to index: Low-cardinality columns (boolean, gender), frequently updated tables.
+
+TRANSACTIONS & LOCKS
+=====================
+- Optimistic Locking: No locks taken; check version on write. Good for low-conflict scenarios.
+- Pessimistic Locking: Lock record before updating. SELECT ... FOR UPDATE.
+- Deadlock: Two transactions each waiting for the other's lock. MySQL detects and rolls back one.
+- Two-Phase Locking (2PL): Growing phase (acquire locks) + Shrinking phase (release).
+
+QUERY OPTIMIZATION
+==================
+- EXPLAIN / EXPLAIN ANALYZE: Shows query execution plan (index used, rows scanned, join type).
+- Index usage: WHERE clause must use leftmost index columns.
+- Avoid functions on indexed columns: WHERE YEAR(created_at) = 2024 prevents index use. Use range instead.
+- JOIN order: MySQL optimizer chooses, but give hints with STRAIGHT_JOIN if needed.
+- LIMIT early: Filter before joining when possible.
+- Covering index: Eliminate table lookups for frequently read columns.
+
+NOSQL vs SQL
+=============
+SQL: Structured, ACID, relational, joins, schema on write. Use for: ERP, CRM, financial systems.
+NoSQL Types:
+- Document (MongoDB): JSON-like documents. Flexible schema. Good for catalogs, user profiles.
+- Key-Value (Redis): O(1) lookup. Good for sessions, caching, counters.
+- Column-Family (Cassandra): Write-optimized. Good for time-series, IoT, messaging.
+- Graph (Neo4j): Nodes and edges. Good for social networks, recommendation engines.
+BASE properties: Basically Available, Soft state, Eventual consistency.
+
+CAP THEOREM: A distributed system can guarantee only 2 of: Consistency, Availability, Partition Tolerance.

@@ -1,0 +1,88 @@
+AMAZON INTERVIEW KNOWLEDGE BASE
+================================
+
+COMPANY OVERVIEW
+Amazon is one of the most structured interviewers in the industry. The Amazon interview process is heavily centered around Leadership Principles (LPs). Every behavioral answer must map to one or more LPs. Technical rounds also involve LP-based probing alongside coding and system design.
+
+AMAZON LEADERSHIP PRINCIPLES (THE FOUNDATION OF ALL INTERVIEWS)
+1. Customer Obsession — Leaders start with the customer and work backwards
+2. Ownership — Leaders act on behalf of the entire company, never say "that's not my job"
+3. Invent and Simplify — Expect innovation; find ways to simplify
+4. Are Right, A Lot — Strong judgment; seek diverse perspectives
+5. Learn and Be Curious — Leaders are never done learning
+6. Hire and Develop the Best — Raise the performance bar
+7. Insist on the Highest Standards — Leaders have high standards
+8. Think Big — Create and communicate a bold direction
+9. Bias for Action — Speed matters; many decisions are reversible
+10. Frugality — Accomplish more with less
+11. Earn Trust — Listen attentively, speak candidly, treat others respectfully
+12. Dive Deep — Operate at all levels; stay connected to the details
+13. Have Backbone; Disagree and Commit — Challenge decisions respectfully; commit once decided
+14. Deliver Results — Focus on key inputs; deliver with right quality and in timely fashion
+15. Strive to be Earth's Best Employer
+16. Success and Scale Bring Broad Responsibility
+
+INTERVIEW PROCESS
+1. Online Assessment (OA) — 2 coding problems + work style survey (90 mins)
+2. Phone Screen — 1-2 coding + 2-3 behavioral LP questions
+3. Virtual Onsite (Loop — 4-6 rounds):
+   - Coding (2 rounds)
+   - System Design / HLD
+   - Behavioral (LP deep dive)
+   - Bar Raiser round (extra rigorous)
+
+AMAZON CODING INTERVIEW
+- LeetCode Medium level, mostly practical problems
+- Array manipulation, string processing, tree traversal, graph BFS/DFS
+- Focus on correctness first, then optimization
+- Candidates must walk through examples and test cases
+
+FREQUENTLY ASKED AMAZON CODING QUESTIONS
+1. Number of Islands
+2. Top K Frequent Elements
+3. Longest Substring Without Repeating Characters
+4. Binary Tree Maximum Path Sum
+5. Validate BST
+6. Meeting Rooms II
+7. Spiral Matrix
+8. Product of Array Except Self
+9. K Closest Points to Origin
+10. Design a Hit Counter
+
+SYSTEM DESIGN (AMAZON)
+- Design Amazon's product recommendation system
+- Design an e-commerce cart and checkout system
+- Design S3 (object storage)
+- Design a distributed rate limiter
+- Design Amazon's order tracking system
+- Amazon expects discussion of AWS services (S3, SQS, DynamoDB, Lambda, ElastiCache)
+
+BEHAVIORAL QUESTIONS (LP-BASED)
+- Tell me about a time you had to make a decision with incomplete data (Are Right, A Lot)
+- Describe a time when you improved a process (Invent and Simplify)
+- Tell me about your most customer-obsessed decision (Customer Obsession)
+- Describe a time you had a conflict with a peer (Earn Trust / Have Backbone)
+- Tell me about a time you failed to deliver results (Deliver Results)
+- Tell me about a high-stakes project you owned end-to-end (Ownership)
+- Describe a time you had to learn a new technology quickly (Learn and Be Curious)
+- Tell me about a time you raised the bar (Hire and Develop the Best)
+
+STAR METHOD — AMAZON REQUIREMENT
+All behavioral answers must follow STAR format:
+- Situation: Set the context briefly
+- Task: What was your responsibility?
+- Action: Specifically what YOU did (use "I", not "We")
+- Result: Quantify outcomes whenever possible
+
+AMAZON TIPS
+- Prepare 5-6 STAR stories that can flex across multiple LPs
+- Each story should include metrics and quantifiable outcomes
+- The Bar Raiser is specifically looking for red flags — be honest
+- Amazon values "Dive Deep" — expect follow-up questions drilling into specifics
+- Prepare to explain technical trade-offs you made in past projects
+
+AMAZON CULTURE
+- "Day 1" mindset — always think like a startup, never complacent
+- Working backwards from customer (press release / FAQ exercise internally)
+- Single-threaded ownership model
+- High degree of operational excellence

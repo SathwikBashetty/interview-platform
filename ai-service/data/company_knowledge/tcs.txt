@@ -1,0 +1,71 @@
+TCS (TATA CONSULTANCY SERVICES) INTERVIEW KNOWLEDGE BASE
+==========================================================
+
+COMPANY OVERVIEW
+TCS is India's largest IT services company and one of the world's top IT firms. Their hiring process includes an online assessment (TCS NQT - National Qualifier Test) followed by technical and HR rounds. TCS interviews focus on CS fundamentals, coding, and communication skills. They hire in large volumes for fresher and experienced roles.
+
+TCS NQT STRUCTURE
+1. Aptitude Test — Quantitative, Logical, Verbal
+2. Programming Logic — C/Java output-based questions
+3. Coding Section — 1-2 programming problems
+4. Technical Interview — CS concepts, project discussion
+5. HR Interview — Behavioral, strengths/weaknesses, goals
+
+TECHNICAL FOCUS
+- Core Java: OOP, Collections, Exception Handling
+- Data Structures: Arrays, Linked Lists, Stacks, Queues, Trees
+- Algorithms: Sorting, Searching, Recursion
+- SQL: Basic to intermediate queries
+- OS Concepts: Processes, threads, memory management
+- DBMS: Normalization, ER diagrams, transactions
+- Networking: OSI model, TCP/IP, HTTP basics
+
+FREQUENTLY ASKED TCS TECHNICAL QUESTIONS
+1. Explain OOP concepts with real-world examples
+2. What is polymorphism? Types with code examples
+3. Difference between abstract class and interface
+4. Write a Java program to check if a string is a palindrome
+5. Find the largest element in an array
+6. SQL: Write a query to find the second highest salary
+7. Explain normalization (1NF, 2NF, 3NF)
+8. What is a deadlock? How to prevent it?
+9. Difference between TCP and UDP
+10. What is the difference between a process and a thread?
+11. Explain garbage collection in Java
+12. What is the difference between == and .equals() in Java?
+13. Reverse a linked list
+14. Binary search algorithm with complexity
+15. ACID properties of transactions
+
+FREQUENTLY ASKED TCS CODING QUESTIONS
+1. Fibonacci series (recursive and iterative)
+2. Check if a number is prime
+3. Factorial of a number
+4. Count vowels and consonants in a string
+5. Find sum of digits of a number
+6. Check if two strings are anagrams
+7. Sort an array using bubble sort
+8. Find all pairs in an array with given sum
+9. Print pattern programs (star, number, triangle)
+10. Matrix multiplication
+
+BEHAVIORAL QUESTIONS (TCS HR)
+- Tell me about yourself
+- Why do you want to join TCS?
+- What are your strengths and weaknesses?
+- Where do you see yourself in 3 years?
+- Are you willing to relocate?
+- How do you manage pressure and deadlines?
+
+TCS CULTURE
+- "IT for Good" — using technology for societal impact
+- Strong learning culture — TCS iON, Fresco Play training platforms
+- Global presence — work with clients across 46+ countries
+- Emphasis on continuous skill development and certifications
+
+TCS TIPS FOR FRESHERS
+- TCS NQT score is important — practice aptitude thoroughly
+- Know your resume projects inside out
+- Practice basic coding questions — they are straightforward
+- Communication and confidence matter in HR round
+- Be honest about your skills — TCS trains freshers extensively

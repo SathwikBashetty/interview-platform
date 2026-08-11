@@ -1,0 +1,147 @@
+DSA & ALGORITHMS COMPREHENSIVE KNOWLEDGE BASE
+=============================================
+
+ARRAYS AND STRINGS
+===================
+
+KEY TECHNIQUES
+- Two Pointers: Opposite ends (palindrome check, two sum sorted) or same direction (sliding window).
+- Sliding Window: Fixed or variable window; find max/min/sum subarray. O(n) over nested loops.
+- Prefix Sum: precompute cumulative sums. Range sum query in O(1).
+- Kadane's Algorithm: Maximum subarray sum in O(n). Track maxEnding and maxSoFar.
+- Dutch National Flag: Sort 0s, 1s, 2s in one pass with three pointers.
+
+CLASSIC ARRAY PROBLEMS
+- Two Sum: Hash map for complement lookup. O(n).
+- Trapping Rain Water: Left max + right max arrays or two pointer. O(n).
+- Best Time to Buy and Sell Stock: Track running minimum; update max profit.
+- Merge Intervals: Sort by start; merge overlapping.
+- Next Permutation: Find rightmost ascent, swap with next larger, reverse suffix.
+- Rotate Array: Reverse entire, reverse first k, reverse rest. O(n), O(1) space.
+- Find Duplicate: Floyd's cycle detection (tortoise and hare). O(n), O(1).
+
+LINKED LISTS
+============
+- Reverse Linked List: Iterative (3 pointers) or recursive.
+- Detect Cycle: Floyd's algorithm — slow/fast pointers meet if cycle exists.
+- Find Middle: Slow/fast pointer; slow is at middle when fast reaches end.
+- Merge Two Sorted Lists: Recursive or iterative with dummy node.
+- Add Two Numbers: Carry propagation with dummy node.
+- Copy List with Random Pointer: Two-pass with HashMap, or interleave approach.
+- LRU Cache: HashMap + DoublyLinkedList. O(1) get/put.
+
+TREES
+=====
+BINARY TREE TRAVERSALS
+- Inorder: Left → Root → Right (gives sorted for BST)
+- Preorder: Root → Left → Right (serialize/copy)
+- Postorder: Left → Right → Root (delete, evaluate expression tree)
+- Level Order: BFS with queue
+
+BST OPERATIONS
+- Insert, Delete, Search: O(log n) average, O(n) worst case (unbalanced).
+- Validate BST: Pass min/max bounds down recursively.
+- LCA (Lowest Common Ancestor): For BST use value comparison; for general tree use parent map or recursion.
+- Kth Smallest in BST: Inorder traversal, count k elements.
+
+BALANCED TREES
+- AVL Tree: Height difference ≤ 1 between subtrees. Rotations to rebalance.
+- Red-Black Tree: Used in Java TreeMap. 5 properties ensure O(log n) height.
+- Heap: Complete binary tree. Min-heap: parent ≤ children. Heapify: O(n). Insert/Extract: O(log n).
+
+ADVANCED TREE PROBLEMS
+- Serialize/Deserialize: Preorder with delimiter and "null" markers.
+- Maximum Path Sum: Track single-path vs through-root max at each node.
+- Diameter: Longest path through or not through root. At each node: left height + right height + 2.
+- Right Side View: BFS, take last element of each level.
+- Vertical Order Traversal: BFS with column index tracking.
+
+GRAPHS
+======
+REPRESENTATIONS
+- Adjacency Matrix: O(V²) space. O(1) edge check.
+- Adjacency List: O(V+E) space. O(degree) edge iteration.
+- Edge List: Simple but slow lookup.
+
+TRAVERSAL ALGORITHMS
+- BFS: Level-by-level. Uses queue. Shortest path in unweighted graph. O(V+E).
+- DFS: Depth-first. Uses stack (implicit via recursion). Detect cycles, paths. O(V+E).
+
+SHORTEST PATH
+- Dijkstra: Greedy with min-heap. Non-negative weights. O((V+E) log V).
+- Bellman-Ford: DP approach. Handles negative weights. O(VE).
+- Floyd-Warshall: All-pairs shortest path. O(V³).
+
+TOPOLOGICAL SORT
+- Kahn's Algorithm: BFS with in-degree tracking.
+- DFS-based: Stack-based, post-order reverse.
+- Applications: Course schedule, build dependency order, task scheduling.
+
+CYCLE DETECTION
+- Undirected: Union-Find or DFS with visited set.
+- Directed: DFS with recursion stack (color marking: white/gray/black).
+
+UNION-FIND (DISJOINT SET UNION)
+- Find: Path compression → nearly O(1).
+- Union: Union by rank/size → O(log n) height.
+- Applications: Kruskal's MST, number of islands, friend circles.
+
+MINIMUM SPANNING TREE
+- Kruskal's: Sort edges, add edge if no cycle (Union-Find). O(E log E).
+- Prim's: Greedy with min-heap, grow MST from source. O((V+E) log V).
+
+DYNAMIC PROGRAMMING
+===================
+KEY PATTERNS
+- 1D DP: Fibonacci, climbing stairs, coin change.
+- 2D DP: Grid paths, LCS, edit distance, knapsack.
+- Interval DP: Matrix chain multiplication, burst balloons.
+- Tree DP: Max path sum, house robber on tree.
+- Bitmask DP: Traveling Salesman, assignment problems.
+
+CLASSIC DP PROBLEMS
+- Longest Common Subsequence (LCS): dp[i][j] = max(dp[i-1][j], dp[i][j-1]) if no match; dp[i-1][j-1]+1 if match.
+- Edit Distance: min(insert, delete, replace) at each position.
+- Coin Change: Unbounded knapsack variant. dp[amount] = min coins.
+- Knapsack 0/1: Choose or skip. dp[i][w] = max(dp[i-1][w], dp[i-1][w-weight[i]] + val[i]).
+- Longest Increasing Subsequence (LIS): O(n log n) with patience sorting.
+- Partition Equal Subset Sum: Boolean DP.
+- Word Break: dp[i] = true if any j < i where dp[j] is true and s[j..i] in dictionary.
+
+SORTING ALGORITHMS
+==================
+- Bubble Sort: O(n²). Simple but inefficient. Stable.
+- Selection Sort: O(n²). Minimum selection. Unstable.
+- Insertion Sort: O(n²) worst, O(n) nearly sorted. Stable. Good for small arrays.
+- Merge Sort: O(n log n). Stable. O(n) space. Preferred for linked lists.
+- Quick Sort: O(n log n) average, O(n²) worst. In-place. Unstable. Pivot selection critical.
+- Heap Sort: O(n log n). In-place. Unstable. Build heap O(n), extract O(log n) per element.
+- Counting Sort: O(n+k). Integer keys in range [0,k].
+- Radix Sort: O(d*(n+k)). Process digit by digit.
+- Tim Sort: Java's Arrays.sort() hybrid (merge + insertion). O(n log n).
+
+BINARY SEARCH
+=============
+- Standard: O(log n). Works on sorted arrays.
+- Search space variants: Find first/last occurrence, search in rotated array, find minimum in rotated.
+- Binary search on answer: When answer has monotone property (e.g., minimum capacity to ship in D days).
+- Template: lo=0, hi=n-1, while lo<=hi: mid=(lo+hi)//2, check, move lo or hi.
+
+GREEDY ALGORITHMS
+=================
+- Activity Selection: Sort by end time, greedily pick non-overlapping.
+- Huffman Coding: Min-heap to build optimal prefix-free codes.
+- Jump Game: Track max reachable index.
+- Fractional Knapsack: Sort by value/weight ratio.
+- Interval Scheduling: Minimum platforms needed = max overlapping intervals.
+
+BACKTRACKING
+============
+- Template: Choose → Explore → Unchoose.
+- Applications: N-Queens, Sudoku, Subsets, Permutations, Combinations, Word Search.
+- Pruning: Early termination to reduce search space.
+
+COMPLEXITY REFERENCE
+====================
+O(1) < O(log n) < O(n) < O(n log n) < O(n²) < O(n³) < O(2^n) < O(n!)
+Space: In-place O(1) < O(log n) stack < O(n) extra space

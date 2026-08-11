@@ -1,0 +1,62 @@
+SALESFORCE INTERVIEW KNOWLEDGE BASE
+=====================================
+
+COMPANY OVERVIEW
+Salesforce is the world's #1 CRM platform. Their engineering teams build at massive scale across Sales Cloud, Service Cloud, Marketing Cloud, and Heroku. Salesforce interviews combine rigorous technical testing with a strong emphasis on their cultural values ("Ohana" — family culture, Equality, Trust, Innovation, Customer Success).
+
+INTERVIEW PROCESS
+1. Recruiter Screen
+2. Technical Phone/Video Screen — Coding
+3. Onsite/Virtual Loop (4-5 rounds):
+   - Coding (2 rounds) — Medium to Hard
+   - System Design / Architecture
+   - Object-Oriented Design
+   - Behavioral (Ohana values)
+
+TECHNICAL FOCUS
+- Java and Apex (Salesforce's proprietary language)
+- SOQL (Salesforce Object Query Language) for platform roles
+- LWC (Lightning Web Components) for UI roles
+- Distributed systems and cloud architecture
+- REST API design and integration patterns
+- Multithreading and concurrency
+
+FREQUENTLY ASKED CODING QUESTIONS
+1. Maximum Profit from Stock (DP)
+2. Implement a LRU Cache
+3. Word Frequency Counter
+4. Valid Parentheses and extended versions
+5. Find all unique permutations
+6. Flatten Nested List Iterator
+7. Design a notification batching system
+8. Implement Observer Pattern
+9. Longest Palindromic Substring
+10. Graph Connected Components
+
+SYSTEM DESIGN (SALESFORCE)
+- Design Salesforce CRM (multi-tenant data model)
+- Design an email marketing campaign system at scale
+- Design a workflow automation engine
+- Design an AppExchange marketplace
+- Design a real-time analytics dashboard
+- Salesforce expects multi-tenancy discussion, governor limits concept
+
+BEHAVIORAL QUESTIONS (OHANA VALUES)
+- Tell me about a time you helped a customer solve a problem
+- Describe a situation where you demonstrated trustworthiness
+- How have you promoted equality and inclusion in your team?
+- Tell me about a time you innovated beyond what was asked
+- Describe a challenging stakeholder relationship and how you managed it
+
+SALESFORCE VALUES (OHANA)
+- Trust — #1 value; security and reliability for customers
+- Customer Success — Customers' success is our success
+- Innovation — AI-first, continuously evolving platform
+- Equality — Diverse hiring, equal pay audits
+- Sustainability — Net zero emissions commitment
+
+SALESFORCE TIPS
+- Research Salesforce's V2MOM (Vision, Values, Methods, Obstacles, Measures) framework
+- Know what Salesforce Einstein (AI) and Agentforce are
+- For platform roles, learn Apex and SOQL basics
+- Show alignment with Ohana culture in behavioral rounds

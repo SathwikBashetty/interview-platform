@@ -1,0 +1,84 @@
+version: '3.8'
+
+services:
+  # MySQL Database
+  mysql:
+    image: mysql:8.0
+    container_name: interview-platform-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: interviewai
+      MYSQL_ROOT_PASSWORD: example
+      MYSQL_USER: interview_user
+      MYSQL_PASSWORD: interview_pass123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin" ,"ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Backend Service (Spring Boot)
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: interview-platform-backend
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/interviewai
+      SPRING_DATASOURCE_USERNAME: interview_user
+      SPRING_DATASOURCE_PASSWORD: interview_pass123
+      # Add other environment variables as needed from application.properties
+      # These can be overridden here or set in a backend-specific .env file
+    depends_on:
+      mysql:
+        condition: service_healthy
+    volumes:
+      - ./backend:/app
+      - ~/.m2:/root/.m2
+
+  # AI Service (Python/FastAPI)
+  ai-service:
+    build:
+      context: ./ai-service
+      dockerfile: Dockerfile
+    container_name: interview-platform-ai-service
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      # Add environment variables from .env file
+      # These will be automatically picked up if we mount the .env file
+    depends_on:
+      - mysql
+    volumes:
+      - ./ai-service:/app
+      - ./ai-service/chroma_db:/app/chroma_db
+
+  # Frontend Service (React)
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: interview-platform-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_BACKEND_URL: http://backend:8080/api
+      REACT_APP_AI_SERVICE_URL: http://ai-service:8000
+    depends_on:
+      - backend
+      - ai-service
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+
+volumes:
+  mysql_data:

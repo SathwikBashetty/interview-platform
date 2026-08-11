@@ -1,0 +1,130 @@
+SYSTEM DESIGN KNOWLEDGE BASE
+==============================
+
+SCALABILITY FUNDAMENTALS
+=========================
+
+HORIZONTAL vs VERTICAL SCALING
+- Vertical (Scale Up): Add more CPU/RAM to same server. Simple. Has limits. Single point of failure.
+- Horizontal (Scale Out): Add more servers. Complex (requires load balancing, distributed state). Theoretically unlimited.
+
+LOAD BALANCING
+- Round Robin: Distribute requests sequentially. Simple. Doesn't consider server load.
+- Weighted Round Robin: Servers with higher capacity get more requests.
+- Least Connections: Route to server with fewest active connections. Better for varying request times.
+- IP Hash: Same client always hits same server. Useful for session stickiness.
+- Layer 4 (Transport): Routes by IP and port. Fast. No content inspection.
+- Layer 7 (Application): Routes by URL, headers, cookies. More intelligent.
+
+CACHING
+- Cache-Aside (Lazy Loading): App checks cache; on miss, fetches from DB, stores in cache.
+- Write-Through: Write to cache and DB simultaneously. Always consistent but slower writes.
+- Write-Behind (Write-Back): Write to cache, async write to DB. Fast writes, risk of data loss.
+- Read-Through: Cache handles DB read on miss.
+- Cache Invalidation Strategies: TTL, event-based invalidation, write-through.
+- Redis: In-memory key-value. Supports strings, hashes, lists, sets, sorted sets. Persistent options.
+- Memcached: Simpler than Redis. Multi-threaded. Pure caching (no persistence).
+- CDN: Geographically distributed cache for static assets. CloudFront, Cloudflare.
+
+DATABASE DESIGN FOR SCALE
+- Read Replicas: Primary handles writes; replicas handle reads. Eventual consistency.
+- Database Sharding: Partition data horizontally. Shard key selection is critical.
+  - Range-based: Easy range queries. Hot spots possible.
+  - Hash-based: Even distribution. Range queries hard.
+  - Directory-based: Lookup table for shard location. Most flexible.
+- Master-Slave: Master for writes, slaves for reads.
+- Master-Master: Both handle reads/writes. Complex conflict resolution.
+- Connection Pooling: Reuse DB connections. HikariCP (Spring Boot default).
+
+MESSAGE QUEUES & ASYNC
+- When to use: Decouple producer and consumer. Handle traffic spikes. Retry failed operations.
+- Kafka: Distributed log. High throughput. Durable (messages persisted). Consumer groups. Topics with partitions.
+- RabbitMQ: Traditional message broker. Routing, exchanges, queues. AMQP protocol.
+- SQS (AWS): Managed queue. Standard (at-least-once) and FIFO.
+- Patterns: Pub/Sub, Point-to-Point, Request-Reply, Dead Letter Queue.
+
+MICROSERVICES PATTERNS
+========================
+- API Gateway: Single entry point. Authentication, rate limiting, routing, aggregation.
+- Service Discovery: Eureka (Netflix), Consul, Kubernetes service DNS.
+- Circuit Breaker: Prevent cascading failures. States: Closed → Open → Half-Open. Resilience4j, Hystrix.
+- Saga Pattern: Manage distributed transactions. Choreography (events) vs Orchestration (central coordinator).
+- CQRS: Command Query Responsibility Segregation. Separate read and write models.
+- Event Sourcing: Store events, not state. Replay events to reconstruct state.
+- Strangler Fig: Migrate monolith to microservices incrementally.
+
+CLASSIC SYSTEM DESIGN PATTERNS
+================================
+
+URL SHORTENER (e.g., bit.ly)
+- Hash function: MD5/SHA256, take first 6-8 chars. Handle collisions.
+- Base62 encoding: 62^7 ≈ 3.5 trillion unique URLs.
+- Database: URL → Short code mapping. Redis cache for hot URLs.
+- Redirect: 301 (permanent, cached by browser) vs 302 (temporary, every request hits server).
+- Custom aliases: Allow user-defined short codes.
+- Analytics: Click count, geo distribution, referer.
+
+RATE LIMITER
+- Token Bucket: Tokens refill at fixed rate. Allows bursting.
+- Leaky Bucket: Requests drain at fixed rate. Smooths out traffic.
+- Fixed Window Counter: Count requests per time window. Boundary edge problem.
+- Sliding Window Log: Track request timestamps. Accurate. High memory.
+- Sliding Window Counter: Hybrid approach. Memory-efficient.
+- Distributed: Use Redis INCR + EXPIRE. Lua scripts for atomicity.
+
+SOCIAL MEDIA FEED (e.g., Twitter/Instagram)
+- Fan-out on Write (Push): Write post to all followers' feeds at write time. Fast read. Slow write for celebrities.
+- Fan-out on Read (Pull): Read from followed users at read time. Simple writes. Slow reads.
+- Hybrid: Push for regular users, pull for celebrities/high-fan-out users.
+- Ranking: Engagement score = (likes × w1 + comments × w2 + shares × w3) / time_decay.
+- Storage: Cassandra for timeline (write-optimized). Redis for hot feeds cache.
+
+NOTIFICATION SYSTEM
+- Delivery channels: Push notification (FCM/APNs), SMS (Twilio), Email (SendGrid).
+- Queue per channel: Kafka topics for each type.
+- Deduplication: Idempotency keys to prevent duplicate sends.
+- Rate limiting: Respect user preferences and provider limits.
+- Tracking: Delivery receipt, open tracking.
+
+VIDEO STREAMING (e.g., YouTube)
+- Upload: Video processing pipeline — transcoding, thumbnail generation, multiple resolutions (360p, 720p, 1080p, 4K).
+- Storage: Object storage (S3) for raw + transcoded. Metadata in DB.
+- Streaming: HLS (HTTP Live Streaming) or DASH. Adaptive bitrate.
+- CDN: Serve video chunks from nearest edge server. Pre-cache popular content.
+- Database: Cassandra for view counts (high write), PostgreSQL for video metadata.
+
+SEARCH SYSTEM (e.g., Elasticsearch)
+- Inverted index: Term → list of documents containing it.
+- Tokenization: Breaking text into terms. Stemming, stop word removal.
+- TF-IDF: Term Frequency × Inverse Document Frequency for relevance ranking.
+- Sharding: Distribute index across nodes.
+- Replication: Replica shards for HA and read scaling.
+- Autocomplete: Prefix trie or edge n-gram indexing.
+
+API DESIGN PRINCIPLES
+======================
+- RESTful: Resources, HTTP verbs (GET/POST/PUT/DELETE/PATCH), status codes, stateless.
+- Versioning: /api/v1/resource. Header-based or URL-based.
+- Pagination: Offset-limit (simple) or cursor-based (consistent for real-time data).
+- Rate Limiting: 429 Too Many Requests. Retry-After header.
+- Idempotency: PUT, DELETE are idempotent. POST is not. Use idempotency keys for POST.
+- Authentication: JWT Bearer tokens, OAuth 2.0, API keys.
+- Status Codes: 200 OK, 201 Created, 400 Bad Request, 401 Unauthorized, 403 Forbidden, 404 Not Found, 409 Conflict, 429 Rate Limited, 500 Internal Server Error.
+
+MONITORING & OBSERVABILITY
+===========================
+- Metrics: CPU, memory, request rate, error rate, p99 latency. Prometheus + Grafana.
+- Logging: Structured JSON logs. ELK Stack (Elasticsearch + Logstash + Kibana) or Splunk.
+- Tracing: Distributed tracing. Jaeger, Zipkin. Trace ID propagated across services.
+- Alerting: SLA/SLO breach alerts. PagerDuty, OpsGenie.
+- Health Checks: /health endpoint. Kubernetes liveness and readiness probes.
+
+AVAILABILITY AND RELIABILITY
+==============================
+- SLA: Service Level Agreement (contractual uptime commitment). 99.9% = 8.7 hours downtime/year. 99.99% = 52.6 minutes/year.
+- RPO (Recovery Point Objective): Maximum acceptable data loss. How old can a backup be?
+- RTO (Recovery Time Objective): Maximum acceptable downtime. How fast must we recover?
+- Circuit Breaker, Retry with Exponential Backoff, Bulkhead, Timeout: Resilience patterns.
+- Blue-Green Deployment: Run two identical environments; switch traffic. Zero downtime.
+- Canary Release: Gradually roll out to percentage of users.
+- Feature Flags: Toggle features without deployment.

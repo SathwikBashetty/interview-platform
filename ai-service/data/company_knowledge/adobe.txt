@@ -1,0 +1,61 @@
+ADOBE INTERVIEW KNOWLEDGE BASE
+================================
+
+COMPANY OVERVIEW
+Adobe is known for its creative software suite (Photoshop, Premiere, Acrobat) and enterprise analytics platform (Adobe Experience Cloud). Their engineering interviews focus on solid CS fundamentals, object-oriented design, and system design. Adobe values creativity in problem solving and collaborative team culture.
+
+INTERVIEW PROCESS
+1. Recruiter Screen — Background, motivation
+2. Online Assessment — LeetCode-style coding (HackerRank)
+3. Technical Phone Screen — Coding + brief discussion
+4. Onsite/Virtual Loop (3-4 rounds):
+   - Coding (1-2 rounds) — DS/Algo
+   - Object-Oriented Design / Low-Level Design
+   - System Design / HLD
+   - HR behavioral round
+
+ADOBE TECHNICAL FOCUS
+- Data Structures: Arrays, Linked Lists, Trees, Graphs, Heaps
+- Algorithms: BFS/DFS, DP, Divide and Conquer, Two Pointers
+- OOP Design: Design patterns, SOLID principles
+- Multithreading: Producer-Consumer, Thread synchronization
+- System Design: Scalable architecture, microservices
+
+FREQUENTLY ASKED ADOBE CODING QUESTIONS
+1. Median in a Stream
+2. Flatten a Multilevel Doubly Linked List
+3. Merge Intervals
+4. Sliding Window Maximum
+5. Maximum Sum Subarray (Kadane's Algorithm)
+6. Count of Smaller Numbers After Self
+7. Word Ladder
+8. Alien Dictionary (Topological Sort)
+9. Design a File System
+10. Implement an Iterator for a complex data structure
+
+OBJECT-ORIENTED DESIGN (ADOBE FOCUS)
+- Design a Document Management System
+- Design a Media Player (PDF, video, audio)
+- Design a Notification System
+- Design an e-Signature Platform
+- SOLID principles are heavily tested
+- Design Patterns: Decorator, Command, Observer, Composite
+
+SYSTEM DESIGN (ADOBE)
+- Design Adobe Creative Cloud (file sync, collaboration)
+- Design a PDF rendering service at scale
+- Design Adobe Analytics (event tracking, aggregation)
+- Design a Digital Asset Management (DAM) system
+
+BEHAVIORAL QUESTIONS (ADOBE)
+- Describe your most creative technical solution
+- Tell me about a time you improved code quality significantly
+- How do you collaborate with design and product teams?
+- Tell me about a time you mentored a junior engineer
+- Describe a project where you had to balance multiple stakeholders
+
+ADOBE VALUES
+- Creativity and innovation at the core of every product
+- Genuine curiosity and learning
+- Diverse and inclusive teams
+- Employee empowerment and autonomy

@@ -1,0 +1,17 @@
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.env
+.git
+.gitignore
+__pycache__
+.ipynb_checkpoints
+chroma_db/
+docker-compose.yml
+Dockerfile
+.dockerignore
+logs/
+*.log
+README.md
+requirements.txt

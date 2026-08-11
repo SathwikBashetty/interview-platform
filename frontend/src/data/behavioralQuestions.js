@@ -1,0 +1,88 @@
+export const BEHAVIORAL_QUESTIONS = [
+  {
+    id: 1,
+    category: "Leadership",
+    question: "Tell me about a time you led a team through a difficult situation.",
+    tips: ["Use the STAR method", "Highlight your decision-making", "Show empathy and results"],
+    followUps: ["What would you do differently?", "How did the team respond to your leadership?"],
+  },
+  {
+    id: 2,
+    category: "Conflict Resolution",
+    question: "Describe a situation where you had a conflict with a coworker. How did you handle it?",
+    tips: ["Stay professional in your answer", "Focus on resolution, not blame", "Show emotional intelligence"],
+    followUps: ["What was the outcome?", "What did you learn about yourself?"],
+  },
+  {
+    id: 3,
+    category: "Problem Solving",
+    question: "Tell me about the most challenging technical problem you've solved.",
+    tips: ["Be specific about the problem", "Walk through your thought process", "Quantify the impact"],
+    followUps: ["How long did it take?", "Did you work alone or with others?"],
+  },
+  {
+    id: 4,
+    category: "Teamwork",
+    question: "Give an example of a time you worked effectively as part of a team.",
+    tips: ["Highlight collaboration", "Show your specific contribution", "Mention the team's success"],
+    followUps: ["What was your role?", "How did you handle disagreements within the team?"],
+  },
+  {
+    id: 5,
+    category: "Failure & Growth",
+    question: "Tell me about a time you failed. What did you learn from it?",
+    tips: ["Be honest and self-aware", "Focus on learnings, not the failure", "Show how you grew"],
+    followUps: ["How did it change your approach going forward?", "Did you share this failure with your team?"],
+  },
+  {
+    id: 6,
+    category: "Adaptability",
+    question: "Describe a time when you had to quickly adapt to a significant change at work.",
+    tips: ["Show flexibility", "Describe the change clearly", "Highlight positive outcomes"],
+    followUps: ["How did others around you react?", "What tools or strategies helped you adapt?"],
+  },
+  {
+    id: 7,
+    category: "Time Management",
+    question: "How do you prioritize tasks when you have multiple deadlines?",
+    tips: ["Mention specific tools or frameworks", "Give a real example", "Show organized thinking"],
+    followUps: ["What happens when priorities suddenly shift?", "How do you communicate delays?"],
+  },
+  {
+    id: 8,
+    category: "Initiative",
+    question: "Tell me about a time you went above and beyond what was expected of you.",
+    tips: ["Pick a meaningful example", "Show your motivation", "Quantify the impact if possible"],
+    followUps: ["Was it recognized?", "Would you do it again knowing the outcome?"],
+  },
+  {
+    id: 9,
+    category: "Communication",
+    question: "Describe a situation where you had to explain a complex technical concept to a non-technical audience.",
+    tips: ["Show patience and clarity", "Mention analogies or visuals you used", "Confirm understanding"],
+    followUps: ["How did you know they understood?", "What feedback did you receive?"],
+  },
+  {
+    id: 10,
+    category: "Pressure",
+    question: "Tell me about a time you worked under significant pressure. How did you manage it?",
+    tips: ["Show composure and focus", "Describe your coping strategies", "End with a positive result"],
+    followUps: ["Did you ask for help?", "What would you do differently?"],
+  },
+  {
+    id: 11,
+    category: "Goals",
+    question: "Where do you see yourself in 5 years, and how does this role fit into that vision?",
+    tips: ["Be genuine and ambitious", "Align with the company's direction", "Show growth mindset"],
+    followUps: ["What steps are you taking now toward that goal?"],
+  },
+  {
+    id: 12,
+    category: "Feedback",
+    question: "Tell me about a time you received critical feedback. How did you respond?",
+    tips: ["Show openness to criticism", "Describe specific actions you took", "Highlight the improvement"],
+    followUps: ["Did you agree with the feedback?", "How has it changed your work?"],
+  },
+];
+
+export const CATEGORIES = ["All", ...new Set(BEHAVIORAL_QUESTIONS.map((q) => q.category))];

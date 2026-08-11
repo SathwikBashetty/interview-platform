@@ -1,0 +1,14 @@
+node_modules
+build
+.env
+.git
+.gitignore
+.dockerignore
+Dockerfile
+README.md
+package.json
+package-lock.json
+yarn.lock
+.yarn
+.yarnrc
+.yarnrc.yml

@@ -1,0 +1,79 @@
+GOOGLE INTERVIEW KNOWLEDGE BASE
+================================
+
+COMPANY OVERVIEW
+Google is known for its rigorous technical interviews that emphasize problem-solving, algorithmic thinking, and system design. Google hires across SWE, SRE, PM, and many other roles. The culture values "Googleyness" — intellectual humility, learning ability, and collaboration.
+
+INTERVIEW PROCESS
+1. Recruiter Screen (30 mins) — Background, motivation, basic CS questions
+2. Technical Phone Screen (45-60 mins) — 1-2 coding problems on Google Docs or CoderPad
+3. Onsite Interviews (4-5 rounds):
+   - 2-3 Coding rounds (LC Medium to Hard)
+   - 1 System Design round (for mid-senior)
+   - 1 Behavioral / Googleyness round
+
+CODING INTERVIEW STYLE
+- Problems are mostly LeetCode Medium to Hard difficulty
+- Google interviewers often start with a simple version and add constraints
+- They expect you to think aloud, ask clarifying questions, discuss trade-offs
+- Time and space complexity analysis is mandatory
+- Clean, modular code is preferred
+- Edge cases must be handled
+
+FREQUENTLY ASKED TOPICS
+- Arrays and Strings: Two Sum, Sliding Window, Prefix Sum, Merge Intervals
+- Trees: LCA, Binary Tree traversals, Serialize/Deserialize
+- Graphs: BFS, DFS, Dijkstra, Topological Sort
+- Dynamic Programming: Knapsack, Coin Change, LIS, Edit Distance
+- Greedy: Intervals, Scheduling
+- Design patterns: Observer, Strategy, Factory
+
+FREQUENTLY ASKED GOOGLE CODING QUESTIONS
+1. Two Sum and variations
+2. Merge K Sorted Lists
+3. Word Break and Word Ladder
+4. Trapping Rain Water
+5. LRU Cache Implementation
+6. Number of Islands (BFS/DFS)
+7. Course Schedule (Topological Sort)
+8. Median of Two Sorted Arrays
+9. Serialize and Deserialize Binary Tree
+10. Minimum Window Substring
+
+SYSTEM DESIGN TOPICS (GOOGLE)
+- Design Google Search (crawling, indexing, ranking, caching)
+- Design YouTube (video upload, streaming, CDN)
+- Design Google Maps (geo-indexing, routing, real-time traffic)
+- Design Gmail (email storage, threading, search)
+- Design Google Drive (file storage, sync, sharing)
+- Google expects discussion of scalability, fault tolerance, and consistency
+
+BEHAVIORAL QUESTIONS (GOOGLEYNESS)
+- Tell me about a time you failed and what you learned
+- Describe a situation where you disagreed with a teammate — how did you resolve it?
+- Tell me about a time you had to work with limited information
+- Describe a project where you had to learn something new quickly
+- How do you handle competing priorities?
+- Tell me about a time you received constructive feedback
+
+GOOGLE CULTURE & VALUES
+- "10x thinking" — big, ambitious goals
+- Data-driven decision making
+- Psychological safety — it's okay to take risks and fail
+- Transparency and open communication
+- Continuous learning (20% time concept)
+- Inclusivity and diversity
+
+TIPS FROM GOOGLE CANDIDATES
+- Always clarify requirements before coding
+- Start with brute force, then optimize
+- Write test cases out loud
+- Google loves when you mention time/space complexity proactively
+- Interviewers want to see how you think, not just if you get the answer
+- Practice Google Docs coding (no autocomplete)
+
+HIRING BAR
+- Google has a very high hiring bar; rejection is normal even for strong engineers
+- Hiring Committee reviews all interview feedback before an offer
+- Strong hire, Hire, Lean No, No are the feedback options
+- Consistency across rounds matters more than one brilliant round

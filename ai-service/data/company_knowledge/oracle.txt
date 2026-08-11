@@ -1,0 +1,67 @@
+ORACLE INTERVIEW KNOWLEDGE BASE
+================================
+
+COMPANY OVERVIEW
+Oracle is a major enterprise software and cloud company. Their interview process focuses heavily on Java, SQL, database internals, and cloud infrastructure. Oracle Cloud Infrastructure (OCI) team has a rigorous process similar to FAANG. Enterprise product teams focus more on Java EE, Spring, Microservices, and DBMS.
+
+INTERVIEW PROCESS
+1. HR/Recruiter Screen — Background, compensation, relocation
+2. Technical Phone Screen — Java + SQL or cloud infrastructure
+3. Onsite/Virtual Loop (3-5 rounds):
+   - Coding — Java-focused, data structures
+   - Database/SQL round
+   - System Design / Architecture
+   - HR and cultural fit
+
+ORACLE TECHNICAL FOCUS AREAS
+- Core Java: OOP, Collections, Generics, Concurrency, JVM internals
+- SQL and PL/SQL: Complex joins, window functions, stored procedures
+- Database internals: Indexes, query optimization, transactions, ACID
+- Microservices: Spring Boot, REST, Docker, Kubernetes
+- Oracle Cloud Infrastructure (OCI): Compute, Storage, Networking, IAM
+
+FREQUENTLY ASKED ORACLE CODING QUESTIONS
+1. Implement a thread-safe Singleton
+2. Find the first non-repeating character
+3. LRU Cache using LinkedHashMap
+4. Reverse a linked list iteratively and recursively
+5. Binary search and its variants
+6. Detect cycle in a graph
+7. Serialize and Deserialize a tree
+8. Design a database connection pool
+9. Producer-Consumer problem using wait/notify
+10. Calculate median from a data stream
+
+FREQUENTLY ASKED SQL QUESTIONS (ORACLE)
+1. Second highest salary using subquery vs window function
+2. Employees with salary above department average
+3. Consecutive days streak calculation
+4. Self-join to find manager names
+5. Pivot query (rows to columns)
+6. Delete duplicate rows keeping only one
+7. Difference between RANK(), DENSE_RANK(), ROW_NUMBER()
+8. Explain ROLLUP and CUBE in GROUP BY
+9. Write a recursive CTE for org hierarchy
+10. Explain execution plan and query optimization
+
+JAVA FOCUS AREAS
+- HashMap internals (hashing, load factor, rehashing, Java 8 treeification)
+- ConcurrentHashMap vs Collections.synchronizedMap
+- Java Memory Model — heap, stack, method area, GC types
+- equals() and hashCode() contract
+- Comparable vs Comparator
+- Functional interfaces, Stream API, Optional
+- Design Patterns: Singleton, Factory, Strategy, Observer
+
+BEHAVIORAL QUESTIONS (ORACLE)
+- Tell me about a technically challenging problem you solved
+- Describe a time you improved database performance
+- How do you stay updated with Java and cloud technologies?
+- Tell me about a time you worked with a difficult stakeholder
+- Describe your experience with large-scale systems
+
+ORACLE CULTURE
+- Results-oriented, customer-focused for enterprise clients
+- Strong engineering discipline and attention to quality
+- Cloud-first transformation (Oracle is migrating everything to OCI)
+- Collaborative but competitive environment

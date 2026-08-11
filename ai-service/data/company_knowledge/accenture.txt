@@ -1,0 +1,51 @@
+ACCENTURE INTERVIEW KNOWLEDGE BASE
+=====================================
+
+COMPANY OVERVIEW
+Accenture is a global IT services and consulting company. Their interviews vary by role (consulting, technology, digital). For technology roles, they test core programming, SQL, and situational/behavioral questions. The process is less algorithmic than product companies but emphasizes problem-solving and communication.
+
+INTERVIEW PROCESS
+1. Online Test — Aptitude, Verbal, Coding (2-3 problems)
+2. Technical Interview — Core CS, programming, SQL
+3. HR Interview — Behavioral, culture fit, career goals
+
+TECHNICAL FOCUS (ACCENTURE)
+- Core Java or Python basics
+- SQL queries — joins, subqueries, aggregations
+- Data Structures — Arrays, Strings, basic Linked Lists
+- Agile methodology and software development lifecycle
+- Cloud basics (Azure, AWS, GCP — foundational)
+- Emerging tech: AI/ML concepts, Blockchain basics
+
+FREQUENTLY ASKED TECHNICAL QUESTIONS
+1. Reverse a string without using built-in functions
+2. Check if a string is a palindrome
+3. Find duplicate elements in an array
+4. SQL: Find employees with salary > department average
+5. Fibonacci sequence (iterative and recursive)
+6. Sort an array using different algorithms
+7. Explain OOPS concepts with real-life examples
+8. Difference between SQL and NoSQL
+9. What is a REST API? How does it work?
+10. Difference between abstract class and interface
+
+BEHAVIORAL QUESTIONS (ACCENTURE)
+- Why Accenture?
+- Where do you see yourself in 5 years?
+- Tell me about a project where you worked as a team
+- How do you handle tight deadlines?
+- Describe a challenge you overcame
+
+ACCENTURE VALUES
+- Client value creation
+- Respect for individuals
+- Best people — talent development
+- Integrity — ethical conduct
+- Stewardship — building a better company for the future
+
+TIPS FOR ACCENTURE INTERVIEWS
+- Focus on communication and clarity — consulting culture values it
+- Be ready to explain technical concepts in simple terms
+- Prepare your project clearly — they will ask about it in depth
+- Research Accenture's recent projects and clients
+- Show enthusiasm for technology and continuous learning

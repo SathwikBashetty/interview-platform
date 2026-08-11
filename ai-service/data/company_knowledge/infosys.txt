@@ -1,0 +1,65 @@
+INFOSYS INTERVIEW KNOWLEDGE BASE
+==================================
+
+COMPANY OVERVIEW
+Infosys is one of India's top IT companies with global operations. Their InfyTQ platform and Infosys Specialist Programmer (SP) test are entry points for campus recruitment. Infosys interviews are moderately difficult for freshers, focusing on CS fundamentals and verbal communication.
+
+INFOSYS HIRING PROCESS
+1. InfyTQ Certification / Hackathon Performance
+2. Online Test:
+   - Aptitude + Verbal Ability
+   - Pseudocode / Technical MCQs
+   - Coding: 1-2 problems
+3. Technical Interview — CS concepts, project discussion
+4. HR Interview
+
+INFOSYS SPECIALIST PROGRAMMER (SP) — ELEVATED TRACK
+- Harder coding questions (Medium-Hard)
+- Higher package (INR 9.5 LPA vs 3.6 LPA regular)
+- Requires strong competitive programming skills
+
+TECHNICAL FOCUS
+- Java/Python/C++ fundamentals
+- Data Structures: Arrays, Strings, Trees, Graphs
+- OOPS: All 4 pillars with examples and code
+- DBMS and SQL: Joins, normalization, transactions
+- OS: Memory management, scheduling, paging
+- SDLC: Agile, Scrum, JIRA basics
+
+FREQUENTLY ASKED TECHNICAL QUESTIONS
+1. Explain encapsulation, inheritance, polymorphism, abstraction
+2. What is method overloading vs overriding?
+3. What is a static method? Can it be overridden?
+4. What is a constructor? Types of constructors?
+5. What is the difference between stack and heap memory?
+6. SQL: Write queries for inner join, left join, group by, having
+7. What is normalization? Explain 1NF, 2NF, 3NF, BCNF
+8. What is a foreign key? What is referential integrity?
+9. Explain CPU scheduling algorithms (FCFS, SJF, Round Robin, Priority)
+10. What is virtual memory and paging?
+
+CODING QUESTIONS (INFOSYS)
+1. Find the missing number in an array of 1 to N
+2. Count occurrences of a character in a string
+3. Remove duplicates from an array
+4. Find the GCD and LCM of two numbers
+5. Check if a number is Armstrong
+6. Generate Pascal's triangle
+7. Reverse words in a sentence
+8. Check if brackets are balanced (Stack)
+9. Find common elements in two arrays
+10. Implement selection sort
+
+BEHAVIORAL / HR QUESTIONS
+- Tell me about yourself (prepare a 2-minute pitch)
+- Why Infosys?
+- What do you know about Infosys as a company?
+- Are you willing to work in any technology domain?
+- What do you do to stay updated in technology?
+- Describe a team project from your college
+
+INFOSYS CULTURE
+- Lifelong learning — Infosys Learning Platform
+- Social responsibility — Infosys Foundation
+- Innovation — Infosys Innovation Network, Mana platform
+- Agile transformation across all business units

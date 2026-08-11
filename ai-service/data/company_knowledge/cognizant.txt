@@ -1,0 +1,56 @@
+COGNIZANT INTERVIEW KNOWLEDGE BASE
+=====================================
+
+COMPANY OVERVIEW
+Cognizant is a global IT and business consulting services company. Their interview process for freshers involves an online test and two interview rounds. For experienced hires, technical depth in Java, .NET, Python, cloud, and agile methodologies is expected.
+
+COGNIZANT HIRING PROCESS
+1. Online Test — Aptitude, Verbal, Coding
+2. Technical Interview — CS fundamentals, project discussion, coding
+3. HR Interview
+
+TECHNICAL FOCUS
+- Java / Python / C# basics
+- OOPS concepts
+- Data Structures and Algorithms (basic to intermediate)
+- SQL and DBMS
+- Testing basics — unit testing, manual testing concepts
+- Agile/Scrum methodology
+
+FREQUENTLY ASKED TECHNICAL QUESTIONS
+1. What are the four pillars of OOP? Explain with code.
+2. Difference between overloading and overriding
+3. What is exception handling? Types of exceptions in Java?
+4. What is the difference between ArrayList and LinkedList?
+5. Explain HashMap: how does it work internally?
+6. Write SQL to fetch the top 3 salaries department-wise
+7. Explain ACID properties
+8. What is denormalization and when would you use it?
+9. What is the difference between GET and POST in HTTP?
+10. Explain the Singleton design pattern
+
+CODING QUESTIONS (COGNIZANT)
+1. Print all prime numbers up to N
+2. Find the longest common prefix
+3. Rotate an array by K positions
+4. Check if two strings are rotations of each other
+5. Find the frequency of each character in a string
+6. Implement insertion sort
+7. Find the intersection of two linked lists
+8. Check if a binary tree is symmetric
+9. Find the highest occurring word in a paragraph
+10. Reverse a number
+
+BEHAVIORAL / HR QUESTIONS
+- Tell me about yourself
+- Why do you want to join Cognizant?
+- What are your short and long term goals?
+- How do you handle criticism?
+- Tell me about a challenging academic project
+- Are you flexible with work location and shift timings?
+
+COGNIZANT VALUES
+- Committed to client success — long-term partnership model
+- Caring for communities — sustainability and CSR
+- Nurturing talent — learning investment per employee
+- Integrity in all relationships

@@ -1,0 +1,63 @@
+META (FACEBOOK) INTERVIEW KNOWLEDGE BASE
+==========================================
+
+COMPANY OVERVIEW
+Meta (formerly Facebook) has one of the most well-defined interview structures in the industry. They hire for "Move Fast" engineering culture. The coding bar is very high — LeetCode Hard is expected at senior levels. Meta values engineers who can build things quickly, handle ambiguity, and think at massive scale.
+
+INTERVIEW PROCESS
+1. Recruiter Screen — Background and motivation
+2. Technical Phone Screen — 2 coding problems (45 mins)
+3. Onsite Loop (4-5 rounds):
+   - Coding (2 rounds) — typically 2 problems per round
+   - System Design (1-2 rounds for senior)
+   - Behavioral ("Jedi Round")
+   - Product Sense (for PM and hybrid roles)
+
+META CODING STYLE
+- Very fast paced — 2 problems in 45 minutes
+- No hints given — self-sufficiency is tested
+- LeetCode-style problems, often Graph, DP, and Trees
+- Speed and correctness both matter
+- Clean code and naming conventions valued
+
+FREQUENTLY ASKED META CODING QUESTIONS
+1. Shortest Path in Binary Matrix
+2. Subarray Sum Equals K
+3. Find All Anagrams in a String
+4. Binary Tree Right Side View
+5. Decode String
+6. Number of Connected Components
+7. Basic Calculator II
+8. Custom Sort String
+9. Minimum Remove to Make Valid Parentheses
+10. Add Strings (without built-in conversion)
+
+SYSTEM DESIGN (META)
+- Design Facebook News Feed (ranking, pagination, fanout)
+- Design Instagram (photo upload, CDN, story expiry)
+- Design WhatsApp (messaging at scale, delivery receipts)
+- Design Facebook Live (real-time streaming)
+- Design a Notification System
+- Meta expects discussion of: read/write ratio, caching (Memcached/Redis), CDN, database sharding, eventual consistency
+
+META BEHAVIORAL QUESTIONS ("JEDI ROUND")
+- Tell me about a time you had a conflict with a coworker and resolved it
+- Describe your most impactful project
+- Tell me about a time you worked on a cross-functional initiative
+- How do you handle situations where you have competing priorities?
+- Tell me about a time you took initiative without being asked
+- Describe a situation where you had to make a trade-off between quality and speed
+
+META VALUES
+- Move Fast — speed is a feature; don't be afraid to break things (responsibly)
+- Be Bold — take risks, don't be afraid to try something new
+- Focus on Long-Term Impact — build things that last
+- Be Open — transparency within the organization
+- Build Social Value — technology for positive impact
+
+META TIPS
+- Practice 2 problems in 45 minutes strictly timed
+- Use Meta's coding signal: correctness > efficiency > code quality
+- System design — practice drawing architecture diagrams
+- Behavioral prep should use real stories with quantifiable results
+- Research Meta's recent engineering challenges (scale, AI, Metaverse)

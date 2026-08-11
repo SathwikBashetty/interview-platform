@@ -1,0 +1,62 @@
+FLIPKART INTERVIEW KNOWLEDGE BASE
+===================================
+
+COMPANY OVERVIEW
+Flipkart is India's largest e-commerce company (owned by Walmart). Engineering interviews focus on backend systems, data structures, and e-commerce domain knowledge. They value candidates who can build scalable, high-availability systems for millions of Indian users.
+
+INTERVIEW PROCESS
+1. Online Assessment (HackerEarth) — 3 coding problems (90 mins)
+2. Technical Phone Screen — Coding + discussion
+3. Onsite/Virtual Loop (3-4 rounds):
+   - Coding (2 rounds) — Medium to Hard
+   - System Design / HLD
+   - Managerial / Behavioral
+   - HR round
+
+FLIPKART TECHNICAL FOCUS
+- Strong backend engineering — Java, Python, Golang
+- Microservices architecture and service mesh
+- Database design (MySQL, Cassandra, MongoDB)
+- Caching strategies (Redis, Memcached)
+- Kafka and event-driven architectures
+- Search infrastructure (Elasticsearch)
+
+FREQUENTLY ASKED FLIPKART CODING QUESTIONS
+1. Clone a Graph with random pointers
+2. Largest Rectangle in Histogram
+3. Word Break II (all combinations)
+4. N-Queens Problem
+5. Serialize and Deserialize Binary Tree
+6. Minimum Cost to Hire K Workers
+7. Count distinct elements in every window of size K
+8. Implement a Rate Limiter
+9. Find if a path exists in a grid (obstacles)
+10. Design a URL Shortener (in coding round)
+
+SYSTEM DESIGN (FLIPKART)
+- Design Flipkart's Product Catalog (search, filter, category tree)
+- Design Flash Sale system (high concurrency, inventory management)
+- Design Order Management System
+- Design Flipkart's Recommendation Engine
+- Design a Logistics and Delivery Tracking system
+- Design Payment Gateway integration
+- Flipkart interviewers focus on: database choice, caching, Kafka for async events
+
+BEHAVIORAL QUESTIONS (FLIPKART)
+- Tell me about a system you built that handled high traffic
+- Describe a time you had to make a critical production fix under pressure
+- How do you approach building features with tight deadlines?
+- Tell me about a cross-team collaboration challenge
+- Describe your experience with e-commerce domain problems
+
+FLIPKART CULTURE
+- Strong engineering culture, meritocratic
+- Fast-paced, startup-like despite scale
+- Focus on Indian market and vernacular language users
+- Strong on reliability and 99.99% uptime for critical paths
+
+TIPS FOR FLIPKART INTERVIEWS
+- Know e-commerce system patterns well
+- Practice high-concurrency scenarios (flash sales, inventory)
+- Be ready to discuss trade-offs between SQL and NoSQL
+- Mention Kafka/event-driven design for decoupling services

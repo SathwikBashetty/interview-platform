@@ -1,0 +1,54 @@
+SERVICENOW INTERVIEW KNOWLEDGE BASE
+=====================================
+
+COMPANY OVERVIEW
+ServiceNow is a cloud platform company specializing in digital workflow automation and ITSM (IT Service Management). Their engineering interviews focus on backend systems, REST APIs, database design, and JavaScript/Java for their platform. ServiceNow has a high bar for mid-senior engineers.
+
+INTERVIEW PROCESS
+1. Recruiter Screen
+2. Technical Phone Screen — Coding + platform knowledge
+3. Virtual Onsite (3-4 rounds):
+   - Coding (Data Structures)
+   - System Design / API Design
+   - Platform / Domain Knowledge
+   - Behavioral
+
+TECHNICAL FOCUS
+- Java: Core, Collections, Concurrency
+- JavaScript: ES6+, Node.js fundamentals
+- REST API Design: RESTful principles, OAuth, JWT
+- Database: MySQL, PostgreSQL, query optimization
+- Cloud: AWS/Azure basics
+- ServiceNow Platform: Glide scripting, workflows, CMDB (for platform roles)
+
+FREQUENTLY ASKED CODING QUESTIONS
+1. Design and implement a simple REST API
+2. Parse and transform JSON data
+3. Implement a priority queue
+4. Find cycles in a directed graph
+5. Implement an event emitter (Observer pattern)
+6. Design a token bucket rate limiter
+7. Flatten a nested JSON object
+8. Implement pagination logic
+9. Two Sum with sorted and unsorted input
+10. Deep clone a JavaScript object
+
+SYSTEM DESIGN (SERVICENOW)
+- Design an IT ticketing and workflow system
+- Design a notification and alert management system
+- Design a multi-tenant SaaS configuration management DB (CMDB)
+- Design an API gateway for workflow orchestration
+- Design a real-time dashboard for IT operations
+
+BEHAVIORAL QUESTIONS
+- Tell me about a time you improved a platform or developer experience
+- Describe a complex API or integration you designed
+- How do you approach backward compatibility when evolving an API?
+- Tell me about a technical debt problem you resolved
+- Describe a cross-functional project outcome you're proud of
+
+SERVICENOW CULTURE
+- "The Now Platform" — workflow automation at its core
+- Customer success driven
+- High growth environment — lots of opportunity
+- Inclusive and globally distributed teams

@@ -1,0 +1,102 @@
+JAVA & SPRING BOOT TECHNICAL KNOWLEDGE BASE
+============================================
+
+CORE JAVA FUNDAMENTALS
+========================
+
+OOP PRINCIPLES
+- Encapsulation: Bundling data and methods; access via getters/setters. Benefits: data hiding, controlled access.
+- Inheritance: Child class extends parent; code reuse. Java supports single inheritance (multiple via interfaces).
+- Polymorphism: One interface, many forms. Compile-time (overloading) and runtime (overriding).
+- Abstraction: Hiding implementation details. Abstract classes and interfaces achieve this.
+
+JAVA MEMORY MODEL
+- Heap: Objects and class instances stored here. Shared across threads. GC manages it.
+- Stack: Method frames, local variables, references. Per-thread. LIFO.
+- Method Area / Metaspace (Java 8+): Class metadata, static variables, constant pool.
+- GC Types: Serial GC, Parallel GC, CMS, G1 (default Java 9+), ZGC, Shenandoah.
+
+COLLECTIONS FRAMEWORK
+- ArrayList: Dynamic array. O(1) access. O(n) insert/delete in middle.
+- LinkedList: Doubly linked. O(n) access. O(1) insert/delete at head/tail.
+- HashMap: Hash table. O(1) average for get/put. Buckets with linked lists, Java 8+ uses Red-Black Tree when bucket size > 8.
+- TreeMap: Red-Black Tree. O(log n). Sorted keys.
+- HashSet: Backed by HashMap. No duplicates. O(1) operations.
+- LinkedHashMap: Maintains insertion order. Good for LRU cache.
+- PriorityQueue: Min-heap by default. O(log n) add/poll.
+- ConcurrentHashMap: Thread-safe HashMap. Segment-level locking (Java 7), CAS operations (Java 8+).
+
+JAVA 8+ FEATURES
+- Lambda expressions: (params) -> expression. Enables functional programming.
+- Stream API: pipeline of operations on collections. map, filter, reduce, collect, sorted, distinct, limit.
+- Optional: Wrapper to avoid NullPointerException. isPresent(), orElse(), map(), flatMap().
+- Functional Interfaces: Predicate<T>, Function<T,R>, Supplier<T>, Consumer<T>, BiFunction<T,U,R>.
+- Default methods in interfaces: Allows backward-compatible API evolution.
+- Method references: ClassName::method. Shorter lambda syntax.
+- CompletableFuture: Async programming. thenApply(), thenCompose(), allOf(), anyOf().
+
+MULTITHREADING
+- Thread lifecycle: New → Runnable → Running → Blocked/Waiting → Dead
+- synchronized keyword: Intrinsic lock on object or class.
+- wait(), notify(), notifyAll(): Must be called in synchronized block.
+- volatile: Ensures visibility of variable changes across threads. No atomicity.
+- ReentrantLock: Explicit lock with tryLock(), lockInterruptibly().
+- Semaphore: Permits-based access control.
+- CountDownLatch: One-time gate; await until count reaches zero.
+- CyclicBarrier: Reusable barrier for multiple threads to synchronize.
+- ThreadLocal: Per-thread variable storage.
+- ExecutorService: Thread pool management. submit(), invokeAll(), shutdown().
+- Fork/Join Framework: Divide and conquer parallel processing.
+
+DESIGN PATTERNS (JAVA)
+- Singleton: Private constructor, static instance, synchronized getInstance().
+- Factory Method: Abstract creator, concrete factories.
+- Abstract Factory: Factory of factories.
+- Builder: Step-by-step object creation. Lombok @Builder.
+- Observer: Event listener pattern. java.util.Observable (deprecated), custom implementation.
+- Strategy: Interchangeable algorithms. Sort strategies example.
+- Decorator: Wrap object to add behavior. BufferedReader wrapping FileReader.
+- Proxy: Surrogate for another object. Spring AOP uses this.
+- Command: Encapsulate request as object.
+- Template Method: Skeleton algorithm in base class, steps in subclasses.
+
+SPRING BOOT
+============
+
+CORE CONCEPTS
+- Auto-configuration: @SpringBootApplication = @Configuration + @EnableAutoConfiguration + @ComponentScan.
+- Dependency Injection: Constructor injection (preferred), field injection (@Autowired), setter injection.
+- IoC Container: ApplicationContext manages bean lifecycle.
+- Bean Scope: Singleton (default), Prototype, Request, Session, Application.
+
+SPRING MVC
+- DispatcherServlet: Front controller that routes requests.
+- @RestController = @Controller + @ResponseBody.
+- @RequestMapping, @GetMapping, @PostMapping, @PutMapping, @DeleteMapping.
+- @PathVariable, @RequestParam, @RequestBody, @RequestHeader.
+- ResponseEntity<T>: Full control over HTTP response (status, headers, body).
+- @ExceptionHandler, @ControllerAdvice: Global exception handling.
+- Validation: @Valid, @NotNull, @Size, @Email, BindingResult.
+
+SPRING DATA JPA
+- Entity: @Entity, @Table, @Id, @GeneratedValue, @Column.
+- Repository: JpaRepository<Entity, ID> provides CRUD + pagination.
+- Query methods: findByEmailAndActive(), findTop10ByOrderByCreatedAtDesc().
+- @Query: Custom JPQL or native SQL queries.
+- Cascade types: ALL, PERSIST, MERGE, REMOVE, REFRESH.
+- Fetch types: LAZY (default for collections), EAGER (default for single entities).
+- Transactions: @Transactional. Propagation levels: REQUIRED (default), REQUIRES_NEW, NESTED.
+- N+1 problem: Use JOIN FETCH or @EntityGraph to avoid.
+
+SPRING SECURITY
+- Authentication: Who are you? (username/password, JWT, OAuth2).
+- Authorization: What can you do? (roles, permissions).
+- SecurityFilterChain: Ordered filter chain.
+- JWT: Stateless token-based auth. Header.Payload.Signature.
+- PasswordEncoder: BCryptPasswordEncoder (salted hashing, adaptive cost).
+- CORS: CrossOriginResourceSharing — allow/block browser cross-origin requests.
+
+SPRING ACTUATOR & MONITORING
+- /actuator/health, /actuator/metrics, /actuator/info.
+- Micrometer: Metrics collection. Integrates with Prometheus/Grafana.
+- Logging: SLF4J + Logback (default). @Slf4j (Lombok).

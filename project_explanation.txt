@@ -1,0 +1,161 @@
+================================================================================
+                    INTERVIEW AI PLATFORM - COMPLETE PROJECT GUIDE
+                     (Written in Plain English for Beginners & HR)
+================================================================================
+
+1. WHAT IS THIS PROJECT? (EXECUTIVE SUMMARY)
+--------------------------------------------------------------------------------
+Think of this project as a "Virtual AI Mock Interviewer & Training Coach".
+
+Job hunters and students preparing for corporate job interviews often struggle 
+with two big challenges:
+  1. They don't know what specific companies (like Google, Amazon, Salesforce, 
+     or Accenture) actually ask during real interviews.
+  2. They don't have an expert interviewer available 24/7 to practice with and 
+     give them instant, constructive feedback on their answers.
+
+This platform solves both problems. It allows users to pick a target company 
+(e.g., "Google"), a role (e.g., "Software Engineer"), and a difficulty level. 
+The system then generates real-world interview questions, conducts a simulated 
+interview, checks the candidate's answers, gives scores, and points out areas for 
+improvement.
+
+
+2. THE 3 MAIN PARTS OF THE SYSTEM (THE ARCHITECTURE)
+--------------------------------------------------------------------------------
+To make this platform work smoothly, the software is divided into 3 connected 
+parts (called "Services"). Think of it like a modern restaurant:
+
+  +--------------------------------------------------------------------------+
+  |  PART 1: THE FRONTEND (The Dining Area / What the User Sees)             |
+  |  Built with: React.js (Runs on Port 3000)                               |
+  |                                                                          |
+  |  * This is the website UI that candidates see on their browser screen.   |
+  |  * Contains screens for: Login, Sign Up, Dashboard, Company Selection,   |
+  |    Live Timer, Question Panels, Answer Input Boxes, and Results Cards.   |
+  +--------------------------------------------------------------------------+
+                                     |
+                                     v
+  +--------------------------------------------------------------------------+
+  |  PART 2: THE BACKEND (The Manager & Cashier)                             |
+  |  Built with: Java Spring Boot + MySQL Database (Runs on Port 8080)        |
+  |                                                                          |
+  |  * Manages User Accounts: Signups, Passwords, Email OTP Verification.    |
+  |  * Stores History: Saves past interview results, scores, and candidate   |
+  |    profiles safely in a MySQL database.                                  |
+  |  * Security Guard: Ensures users are logged in (using JWT Tokens)        |
+  |    before letting them talk to the AI engine.                            |
+  +--------------------------------------------------------------------------+
+                                     |
+                                     v
+  +--------------------------------------------------------------------------+
+  |  PART 3: THE AI SERVICE (The Master Chef / Smart AI Brain)               |
+  |  Built with: Python FastAPI + Gemini AI + ChromaDB (Runs on Port 8000)   |
+  |                                                                          |
+  |  * The "Brain" of the platform.                                          |
+  |  * Reads company interview guides and tech documents stored locally.     |
+  |  * Creates realistic questions and grades user answers using Google      |
+  |    Gemini AI.                                                            |
+  +--------------------------------------------------------------------------+
+
+
+3. HOW DOES THE AI WORK? (EXPLAINING RAG IN SIMPLE WORDS)
+--------------------------------------------------------------------------------
+You might wonder: "How does the AI know what Google or Amazon asks in interviews?"
+
+Instead of relying purely on generic AI knowledge, this project uses a smart 
+technique called RAG (Retrieval-Augmented Generation).
+
+ANALOGY: THE "OPEN BOOK EXAM"
+  * Closed-Book Exam (Standard AI): If you ask a standard AI a specific question, 
+    it tries to answer from general memory, which can sometimes be vague or outdated.
+  * Open-Book Exam (RAG AI): Before answering, the AI opens a private library of 
+    textbooks stored right inside the project!
+
+HOW RAG WORKS STEP-BY-STEP IN THIS PROJECT:
+  Step 1 (Our Private Library):
+    Inside the folder `ai-service/data/`, we have stored structured knowledge text 
+    files for companies like Google, Amazon, Microsoft, Salesforce, Accenture, 
+    Walmart, TCS, etc., as well as tech topics like Data Structures & SQL.
+
+  Step 2 (Indexing in ChromaDB):
+    When the AI service starts up, it reads all these text files and saves them 
+    into a local "smart database" called ChromaDB.
+
+  Step 3 (Smart Retrieval):
+    When a candidate chooses "Amazon", the AI immediately searches ChromaDB to 
+    fetch Amazon's exact 16 Leadership Principles and typical question patterns.
+
+  Step 4 (Targeted Generation):
+    The AI passes this exact context to Google Gemini AI to generate authentic, 
+    highly relevant questions tailored specifically for Amazon.
+
+
+4. KEY FEATURES FOR USERS & CANDIDATES
+--------------------------------------------------------------------------------
+1. Account Registration & Security:
+   - Candidates create an account and receive a one-time OTP email to verify 
+     their identity.
+
+2. Company-Specific Interview Practice:
+   - Pick from 14+ top IT companies (Google, Amazon, Meta, Accenture, TCS, etc.).
+   - Choose Experience Level (Fresher, Junior, Mid, Senior).
+   - Select Question Types (Coding, Behavioral, System Design, Conceptual).
+
+3. Technical & DSA (Data Structures & Algorithms) Practice:
+   - Focus on specific tech subjects like Java, Spring Boot, SQL Databases, 
+     Arrays, Trees, and System Design.
+
+4. Live Interactive Interview Session:
+   - Simulates a real interview environment with a timer.
+   - Candidates type or submit their answers.
+   - Optional "Hint" feature if the candidate gets stuck.
+
+5. Detailed AI Scorecards & Evaluation:
+   - The AI evaluates candidate responses and provides:
+       * Overall Score (out of 100)
+       * Detailed Feedback on Strengths & Weaknesses
+       * Model/Ideal Sample Answer for comparison
+
+6. History & Candidate Dashboard:
+   - Keeps track of all completed interview attempts so candidates can track 
+     their score improvement over time.
+
+
+5. TECH STACK AT A GLANCE (FOR HR / NON-IT TEAMS)
+--------------------------------------------------------------------------------
++-------------------+-----------------------------+--------------------------+
+| Component         | Technology Used             | Purpose                  |
++-------------------+-----------------------------+--------------------------+
+| Frontend (UI)     | React.js, HTML5, CSS3       | Web pages, screens & UI  |
+| Backend (API)     | Java 17, Spring Boot        | Business logic & security|
+| Relational DB     | MySQL                       | User data & test history |
+| AI Microservice   | Python, FastAPI             | AI endpoints & pipeline  |
+| Vector Database   | ChromaDB                    | Local RAG search engine  |
+| Embeddings Model  | MiniLM-L6-v2 (Hugging Face) | Text vector conversion   |
+| AI Language Model | Google Gemini Pro           | Question & evaluation AI |
++-------------------+-----------------------------+--------------------------+
+
+
+6. SUMMARY OF A USER'S JOURNEY THROUGH THE APP
+--------------------------------------------------------------------------------
+  Candidate Logs In -> Selects "Company Interview" (e.g. Accenture) 
+  -> Backend validates User -> AI Service fetches Accenture interview rules 
+  from ChromaDB -> Gemini AI generates 10 tailored questions 
+  -> Candidate completes the test on screen -> AI evaluates answers and gives a 
+  scorecard -> Results are saved in MySQL database for review.
+
+
+7. HOW THE PROJECT IS STARTED (QUICK COMMANDS)
+--------------------------------------------------------------------------------
+The project can be started individually in 3 terminals:
+  Terminal 1 (Backend):    cd backend    -> ./mvnw spring-boot:run   (Port 8080)
+  Terminal 2 (AI Service): cd ai-service -> python main.py          (Port 8000)
+  Terminal 3 (Frontend):   cd frontend   -> npm start               (Port 3000)
+
+Or altogether using Docker:
+  docker-compose up --build
+
+================================================================================
+                     END OF INTERVIEW AI PROJECT GUIDE
+================================================================================

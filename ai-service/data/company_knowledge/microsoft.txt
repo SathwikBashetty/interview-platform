@@ -1,0 +1,69 @@
+MICROSOFT INTERVIEW KNOWLEDGE BASE
+====================================
+
+COMPANY OVERVIEW
+Microsoft interviews emphasize problem-solving, cultural fit ("Growth Mindset"), and collaborative coding. The "As Appropriate" (AA) interviewer makes the final hiring decision. Microsoft values empathy, inclusivity, and real-world engineering judgment.
+
+INTERVIEW PROCESS
+1. Recruiter Phone Screen — Background and basic fit
+2. Technical Phone/Teams Screen — 1-2 coding problems
+3. Onsite/Virtual Loop (4-5 rounds):
+   - Coding (2-3 rounds) — LeetCode Easy to Medium
+   - System Design (for senior roles)
+   - Behavioral/Culture fit
+   - "As Appropriate" (AA) round — senior interviewer decides final recommendation
+
+MICROSOFT CODING STYLE
+- Focus on correctness over cleverness
+- Collaboration — interviewers often give hints
+- Real-world applicability — "would this work in production?"
+- Object-oriented design skills are valued
+- Edge case handling and testing are important
+
+FREQUENTLY ASKED MICROSOFT CODING QUESTIONS
+1. Reverse a Linked List
+2. Balanced Binary Tree
+3. Clone Graph
+4. Valid Parentheses
+5. Search in Rotated Sorted Array
+6. Lowest Common Ancestor of BST
+7. Group Anagrams
+8. Word Search
+9. Design Parking Lot
+10. Implement Stack using Queues
+
+SYSTEM DESIGN (MICROSOFT)
+- Design OneDrive (cloud file storage and sync)
+- Design Outlook (email at scale)
+- Design Xbox Game Pass (content delivery)
+- Design Teams (video calling, messaging)
+- Design Azure Blob Storage
+- Microsoft expects integration with Azure services and cloud-native thinking
+
+BEHAVIORAL QUESTIONS (GROWTH MINDSET)
+- Tell me about a time you received critical feedback and how you acted on it
+- Describe a situation where you had to learn a new skill quickly
+- Tell me about a time you helped a teammate grow
+- How do you approach ambiguity in a project?
+- Describe a time you had a disagreement with your manager
+- Tell me about a failure and what you learned from it
+
+MICROSOFT CULTURE VALUES
+- Growth Mindset (coined by Carol Dweck — Microsoft champions this)
+- Empathy for users and colleagues
+- Inclusive culture
+- "One Microsoft" — collaboration across teams
+- Curiosity and continuous learning
+
+TIPS FOR MICROSOFT INTERVIEWS
+- Think out loud — Microsoft interviewers are collaborative
+- Don't be afraid to ask for hints if stuck
+- Focus on writing clean, readable code
+- Discuss scalability and edge cases proactively
+- Show curiosity about Microsoft products
+- Behavioral preparation is as important as coding
+
+MICROSOFT HIRING DECISION
+- The "As Appropriate" (AA) interviewer has veto power
+- All interviewers share notes in a debrief
+- Microsoft has a relatively gentler bar compared to FAANG but still competitive

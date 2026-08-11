@@ -1,0 +1,58 @@
+export const FILTER_CATEGORIES = [
+  {
+    id: "dsa",
+    label: "DSA",
+    icon: "🧩",
+    desc: "Arrays, Trees, Graphs, DP, Sorting",
+    color: "blue",
+  },
+  {
+    id: "os",
+    label: "Operating Systems",
+    icon: "⚙️",
+    desc: "Processes, Threads, Memory, Scheduling",
+    color: "orange",
+  },
+  {
+    id: "dbms",
+    label: "DBMS",
+    icon: "🗄️",
+    desc: "SQL, Normalization, Indexing, Transactions",
+    color: "green",
+  },
+  {
+    id: "networking",
+    label: "Networking",
+    icon: "🌐",
+    desc: "TCP/IP, HTTP, DNS, OSI Model",
+    color: "purple",
+  },
+  {
+    id: "oops",
+    label: "OOP Concepts",
+    icon: "🏗️",
+    desc: "Inheritance, Polymorphism, Abstraction",
+    color: "pink",
+  },
+  {
+    id: "system_design",
+    label: "System Design",
+    icon: "🏛️",
+    desc: "Scalability, Load Balancing, Caching",
+    color: "yellow",
+  },
+  {
+    id: "behavioral",
+    label: "Behavioral / HR",
+    icon: "🎤",
+    desc: "STAR method, Leadership, Conflict",
+    color: "teal",
+  },
+  {
+    id: "project",
+    label: "Project Based",
+    icon: "💼",
+    desc: "Questions based on your own project",
+    color: "red",
+  },
+];

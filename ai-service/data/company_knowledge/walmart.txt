@@ -1,0 +1,53 @@
+WALMART GLOBAL TECH INTERVIEW KNOWLEDGE BASE
+=============================================
+
+COMPANY OVERVIEW
+Walmart Global Tech (formerly @WalmartLabs) is the technology arm of Walmart Inc., the world's largest retailer. Their tech teams build supply chain, e-commerce, and retail systems at massive scale. Interviews are similar to FAANG but with strong emphasis on supply chain and retail domain problems.
+
+INTERVIEW PROCESS
+1. Online Assessment — 2-3 coding problems
+2. Technical Phone Screen
+3. Onsite Loop (3-4 rounds):
+   - Coding (1-2 rounds)
+   - System Design
+   - Behavioral
+   - Domain-specific (supply chain, retail)
+
+TECHNICAL FOCUS
+- Core Java, Spring Boot, Microservices
+- Big Data: Kafka, Spark, Hadoop
+- Cloud: Azure, GCP, AWS
+- Supply chain and inventory management domain
+- High availability and distributed systems
+
+FREQUENTLY ASKED CODING QUESTIONS
+1. Stock Buy and Sell Variations
+2. Inventory Management (Greedy/DP)
+3. Order Processing Queue
+4. Top Products by Revenue (Heap)
+5. Find Path in Warehouse Grid
+6. Minimum Delivery Cost
+7. Employee Hierarchy (Tree traversal)
+8. Count Real-Time Active Users (Sliding Window)
+9. Product Categorization (Trie)
+10. Fraud Detection (Graph anomaly)
+
+SYSTEM DESIGN (WALMART)
+- Design Walmart's Inventory Management System
+- Design a Supply Chain Tracking Platform
+- Design Walmart.com product search
+- Design a Flash Deal system
+- Design Real-Time Price Update system
+- Design a last-mile delivery optimization system
+
+BEHAVIORAL QUESTIONS
+- Describe a time you worked on a supply chain or logistics problem
+- How do you handle data consistency across multiple systems?
+- Tell me about a high-impact feature you delivered quickly
+- Describe a cross-functional collaboration success story
+
+WALMART CULTURE
+- Save money, live better — cost consciousness in engineering
+- Customer first — both end consumers and internal teams
+- Sustainable technology practices
+- Inclusive and global team culture

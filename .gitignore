@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+target/
+build/
+*.pyc
+__pycache__/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# IDE
+.vscode/
+.idea/
+*.iws
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Misc
+au
+backend.zip
+
+# Package files
+*.zip
+*.tar.gz
+
+# Build artifacts
+/dist
+/build
+/out
+
+# ChromaDB — vector database (auto-generated at runtime, do not commit)
+ai-service/chroma_db/
+
+# Graphify — dev tool output (generated, not part of project)
+graphify-out/
